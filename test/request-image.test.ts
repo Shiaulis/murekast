@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { startApp, type TestApp } from './support/app.js';
+import { fromOwnPage, startApp, type TestApp } from './support/app.js';
 import { heic, jpeg, mb, png, textFile } from './support/images.js';
 import { sendConfirmedRequest, sendRequest, validRequestForm } from './support/requests.js';
 import { signedInHandler, signedInOperator } from './support/staff.js';
@@ -240,7 +240,7 @@ async function slowUpload(app: TestApp, imageBytes: number) {
 
   const response = app.app.request('https://murekast.example.com/request', {
     method: 'POST',
-    headers: { 'Content-Type': encoded.headers.get('Content-Type')!, 'Content-Length': String(length) },
+    headers: { ...fromOwnPage(app), 'Content-Type': encoded.headers.get('Content-Type')!, 'Content-Length': String(length) },
     body,
     duplex: 'half',
   } as RequestInit);
@@ -292,7 +292,7 @@ test('a large upload sent without a length is cut off too', async () => {
 
   const response = await app.request('https://murekast.example.com/request', {
     method: 'POST',
-    headers: { 'Content-Type': 'multipart/form-data; boundary=x' },
+    headers: { Origin: 'https://murekast.example.com', 'Content-Type': 'multipart/form-data; boundary=x' },
     body,
     duplex: 'half',
   } as RequestInit);

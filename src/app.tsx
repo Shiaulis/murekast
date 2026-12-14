@@ -12,7 +12,8 @@ import { notesRoutes } from './notes/routes.js';
 import { chooseLanguage, type Language } from './i18n.js';
 import { stylesheetRoutes } from './layout/stylesheet.js';
 import { profileRoutes } from './profile/routes.js';
-import { replyByEmailRoutes } from './reply-by-email/routes.js';
+import { browserRules, ownFormsOnly } from './protection.js';
+import { inboundWebhookPath, replyByEmailRoutes } from './reply-by-email/routes.js';
 import { requestFormRoutes } from './request-form/routes.js';
 import { requestImageRoutes } from './request-images/routes.js';
 import { requestPageRoutes } from './request-page/routes.js';
@@ -54,6 +55,8 @@ export function createApp(parts: {
   };
 
   const app = new Hono<AppEnv>();
+  app.use(browserRules());
+  app.use(ownFormsOnly(deps.settings, [inboundWebhookPath]));
   app.use(async (c, next) => {
     c.set('settings', deps.settings);
     await next();

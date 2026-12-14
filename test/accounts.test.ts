@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Browser, TestApp } from './support/app.js';
-import { startApp } from './support/app.js';
+import { fromOwnPage, startApp } from './support/app.js';
 import { createOperator, signedInHandler, signedInOperator, signIn } from './support/staff.js';
 
 const olev = 'operator.olev@example.com';
@@ -26,7 +26,7 @@ async function askForLink(app: TestApp, email: string): Promise<string | undefin
 
 async function rawSignIn(app: TestApp, email: string): Promise<string> {
   const link = (await askForLink(app, email))!;
-  const response = await app.app.request(link, { method: 'POST' });
+  const response = await app.app.request(link, { method: 'POST', headers: fromOwnPage(app) });
   return response.headers.getSetCookie().find((line) => line.startsWith('session='))!.split(';')[0]!;
 }
 
@@ -197,7 +197,7 @@ test('account management sends anyone without a session to the sign-in page', as
 
   await visitor.get('/staff/accounts');
   expect(visitor.location).toBe('/sign-in');
-  const posted = await app.app.request(`${app.settings.baseUrl}/staff/accounts`, { method: 'POST' });
+  const posted = await app.app.request(`${app.settings.baseUrl}/staff/accounts`, { method: 'POST', headers: fromOwnPage(app) });
   expect(posted.status).toBe(303);
 });
 

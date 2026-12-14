@@ -62,7 +62,7 @@ export function ImageField(props: { lang: Language } & ImageFieldState) {
       />
       {/* Empty until the script below finds a too-large image; filled, not shown, so it is read out. */}
       <p class="error" id="image-too-large" aria-live="polite" data-message={t.errors.tooLarge}></p>
-      <script dangerouslySetInnerHTML={{ __html: warnTooLarge }} />
+      <script dangerouslySetInnerHTML={{ __html: imageFieldScript }} />
     </div>
   );
 }
@@ -71,9 +71,10 @@ export function ImageField(props: { lang: Language } & ImageFieldState) {
  * The form's one page script: checks the chosen image's size in the browser,
  * so a phone doesn't upload a file only to have it refused. A too-large file
  * is cleared and the warning written into a live region, so it is read out. Without the script the server still
- * refuses it (see `checkPostedImage`).
+ * refuses it (see `checkPostedImage`). The page may run it because `src/protection.ts`
+ * allows its exact text; a change here needs nothing else.
  */
-const warnTooLarge = `(() => {
+export const imageFieldScript = `(() => {
   const input = document.getElementById('image');
   const warning = document.getElementById('image-too-large');
   input.addEventListener('change', () => {

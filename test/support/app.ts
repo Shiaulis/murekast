@@ -183,6 +183,8 @@ export class Browser {
         body = await encoded.arrayBuffer();
         headers.set('Content-Type', encoded.headers.get('Content-Type')!);
         headers.set('Content-Length', String(body.byteLength));
+        // A browser names the page's site with every form; the app takes forms only from its own.
+        headers.set('Origin', new URL(this.settings.baseUrl).origin);
       }
 
       const sent = new URL(url);
@@ -234,4 +236,14 @@ export function openedFieldOf(html: string): string {
   const value = new RegExp(`name="${openedField}" value="([^"]*)"`).exec(html)?.[1];
   if (!value) throw new Error('The page has no request form');
   return value;
+}
+
+/**
+ * The header a browser sends with a form from one of the app's own pages,
+ * for the few tests that post without a `Browser`:
+ *
+ *   await app.app.request(link, { method: 'POST', headers: fromOwnPage(app) });
+ */
+export function fromOwnPage(app: Pick<TestApp, 'settings'>): { Origin: string } {
+  return { Origin: new URL(app.settings.baseUrl).origin };
 }

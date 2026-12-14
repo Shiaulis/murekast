@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { startApp, type TestApp } from './support/app.js';
+import { fromOwnPage, startApp, type TestApp } from './support/app.js';
 import { signedInHandler, signedInOperator, signIn } from './support/staff.js';
 
 const hele = 'handler.hele@example.com';
@@ -11,7 +11,7 @@ async function staffPageWith(app: TestApp, cookie: string): Promise<number> {
 async function rawSignIn(app: TestApp, email: string): Promise<string> {
   await app.browser().post('/sign-in', { email });
   const link = app.outbox.to(email).at(-1)!.links[0]!;
-  const response = await app.app.request(link, { method: 'POST' });
+  const response = await app.app.request(link, { method: 'POST', headers: fromOwnPage(app) });
   return response.headers.getSetCookie().find((line) => line.startsWith('session='))!.split(';')[0]!;
 }
 
@@ -120,6 +120,7 @@ test('the profile is for staff only', async () => {
   expect(visitor.location).toBe('/sign-in');
   const posted = await app.app.request(`${app.settings.baseUrl}/staff/profile/sign-out-everywhere`, {
     method: 'POST',
+    headers: fromOwnPage(app),
   });
   expect(posted.status).toBe(303);
   expect(posted.headers.get('Location')).toBe('/sign-in');

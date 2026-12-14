@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { startApp, type Browser, type TestApp } from './support/app.js';
+import { fromOwnPage, startApp, type Browser, type TestApp } from './support/app.js';
 import { sendConfirmedRequest, sendRequest, validRequestForm } from './support/requests.js';
 import { createOperator, signedInHandler, signedInOperator, signIn } from './support/staff.js';
 
@@ -152,7 +152,7 @@ test('the address is read only from X-Real-IP, not from X-Forwarded-For', async 
     const opened = await app.browser().openedAMinuteAgo();
     await app.app.request('https://murekast.example.com/request', {
       method: 'POST',
-      headers: { 'X-Real-IP': `203.0.113.${n}`, 'X-Forwarded-For': '192.0.2.1' },
+      headers: { ...fromOwnPage(app), 'X-Real-IP': `203.0.113.${n}`, 'X-Forwarded-For': '192.0.2.1' },
       body: formData({ ...validRequestForm, email: `saatja${n}@example.com`, opened }),
     });
   }

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { requireOperator, requireStaff, type StaffEnv } from '../src/accounts/guard.js';
-import { startApp, type TestApp } from './support/app.js';
+import { fromOwnPage, startApp, type TestApp } from './support/app.js';
 import { testDatabase } from './support/database.js';
 import { sendConfirmedRequest } from './support/requests.js';
 import {
@@ -25,7 +25,7 @@ async function askForLink(app: TestApp, email: string): Promise<string> {
  */
 async function rawSignIn(app: TestApp, email: string): Promise<{ setCookie: string; cookie: string }> {
   const link = await askForLink(app, email);
-  const response = await app.app.request(link, { method: 'POST' });
+  const response = await app.app.request(link, { method: 'POST', headers: fromOwnPage(app) });
   const setCookie = response.headers.getSetCookie().find((line) => line.startsWith('session='))!;
   return { setCookie, cookie: setCookie.split(';')[0]! };
 }
@@ -158,8 +158,8 @@ test('pressing the button twice at the same moment signs in once', async () => {
   const link = await askForLink(app, olev);
 
   const responses = await Promise.all([
-    app.app.request(link, { method: 'POST' }),
-    app.app.request(link, { method: 'POST' }),
+    app.app.request(link, { method: 'POST', headers: fromOwnPage(app) }),
+    app.app.request(link, { method: 'POST', headers: fromOwnPage(app) }),
   ]);
 
   expect(responses.map((response) => response.status).sort()).toEqual([303, 400]);
@@ -249,7 +249,7 @@ test('signing out ends the session, on the server too', async () => {
 
   const signedOut = await app.app.request(`${app.settings.baseUrl}/sign-out`, {
     method: 'POST',
-    headers: { Cookie: cookie },
+    headers: { ...fromOwnPage(app), Cookie: cookie },
   });
 
   expect(signedOut.status).toBe(303);
@@ -501,7 +501,7 @@ test('a remembered destination that is not a path of this app is never followed'
     const link = await askForLink(app, olev);
     const response = await app.app.request(link, {
       method: 'POST',
-      headers: { Cookie: `return_to=${encodeURIComponent(value)}` },
+      headers: { ...fromOwnPage(app), Cookie: `return_to=${encodeURIComponent(value)}` },
     });
     const location = response.headers.get('Location') ?? '';
 
@@ -525,7 +525,7 @@ test('the destination cookie is HttpOnly and SameSite=Lax, and is cleared at sig
   expect(set).toContain('Max-Age=1800');
 
   const link = await askForLink(app, olev);
-  const signedIn = await app.app.request(link, { method: 'POST', headers: { Cookie: set.split(';')[0]! } });
+  const signedIn = await app.app.request(link, { method: 'POST', headers: { ...fromOwnPage(app), Cookie: set.split(';')[0]! } });
   expect(signedIn.headers.get('Location')).toBe('/staff/accounts');
   expect(signedIn.headers.getSetCookie().find((line) => line.startsWith('return_to='))).toMatch(/Max-Age=0/);
 });
