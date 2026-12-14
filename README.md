@@ -1,8 +1,30 @@
 # Murekast
 
-A simple helpdesk. People send a request through a web form, an operator routes it to a handler, and the handler works on it and writes back. It is made for any organisation. A demo runs at [murekast.telbin.dev](https://murekast.telbin.dev): anyone can send a request through its form; the staff side is by invitation.
+A small helpdesk for one organisation. People send a request through a web form, an operator routes it to a handler, and the handler works on it and writes back. Requesters need no account; staff sign in with a link sent to their email. In Estonian and English.
 
-It was built in December 2026 for a pilot that ended before anyone used it. It works and is tested, and comes with no support; see [LICENSE](LICENSE). Text is in Estonian and English.
+**Demo:** [murekast.telbin.dev](https://murekast.telbin.dev). Anyone can send a request through its form; the staff side is by invitation, so it is shown here.
+
+| The operator's triage list | The board |
+| --- | --- |
+| ![The triage list: new requests with topic, priority and days waited, and requests not yet confirmed](docs/screenshots/triage.png) | ![The board: assigned requests in four columns, To do, In progress, Waiting and Done](docs/screenshots/board.png) |
+
+| A request, as staff see it | The same request, as its requester sees it on a phone |
+| --- | --- |
+| ![The staff request view: messages the requester also sees, and internal notes only staff see](docs/screenshots/conversation.png) | ![The requester's page: the request, its status and the messages, with a box to write back](docs/screenshots/request-page.png) |
+
+Every name and request in the screenshots is made up.
+
+What is in it:
+
+- **For the requester:** a form with one optional image, a confirmation email, and a page of their own, reached by a secret link, with the status and the messages.
+- **For staff:** a triage list, assigning, a board by status, messages to the requester and internal notes kept apart, a history of every status change, and accounts with two roles.
+- **Email:** every step that concerns someone sends them an email; a requester or a handler can also answer by replying to it (off unless set up).
+- **Against misuse:** a hidden field, a time check and a rate check on the form, a daily cap on confirmation emails, sign-in tokens stored only as hashes.
+- **How it is made:** TypeScript on Node 24, pages rendered on the server with Hono's JSX, Postgres through Kysely. Five runtime dependencies, no client-side framework, one small script. More than 400 tests drive the app the way a browser would, against a real Postgres.
+
+It was built in December 2026 for a pilot that ended before anyone used it. It works and is tested, and comes with no support; see [LICENSE](LICENSE).
+
+It is published to be read and reused, not as a community project: pull requests are not taken. A bug report as a GitHub issue is welcome, with no promise of an answer. A security problem is reported privately: see [SECURITY.md](SECURITY.md).
 
 The terms are in [GLOSSARY.md](GLOSSARY.md), the decisions in [docs/adr/](docs/adr/).
 
