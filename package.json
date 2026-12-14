@@ -1,0 +1,31 @@
+{
+  "name": "murekast",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "setup": "node --env-file-if-exists=.env dist/setup.js",
+    "dev": "npm run build && node --env-file-if-exists=.env dist/server.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.2",
+    "kysely": "^0.29.9",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "railway": "^3.22.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

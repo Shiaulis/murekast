@@ -1,0 +1,12 @@
+/* The staff request view. Its details reuse the request page's styles; each area below them is a section. */
+
+.request-view-section {
+  margin: 0 0 var(--gap);
+  padding-top: var(--gap);
+  border-top: 1px solid var(--border);
+}
+
+.request-view-section h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}

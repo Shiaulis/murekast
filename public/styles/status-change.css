@@ -1,0 +1,30 @@
+/* The status picker, the status history, and the Email & accounts reminder in the staff request view. */
+
+.status-change textarea,
+.note-form textarea {
+  width: 100%;
+}
+
+.status-history h3 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+}
+
+.status-history ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.email-accounts-reminder {
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid #c25e00;
+  background: #fff3e6;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .email-accounts-reminder {
+    border-left-color: #ffab5c;
+    background: #3a2a1a;
+  }
+}

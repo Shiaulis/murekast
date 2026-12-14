@@ -1,0 +1,19 @@
+/* Unassigning a request, and the mark on a request that was unassigned, in the request view and the triage list. */
+
+.unassign h3 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+}
+
+.request-unassigned,
+.unassigned-why {
+  border-left: 4px solid #c25e00;
+  padding-left: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .request-unassigned,
+  .unassigned-why {
+    border-left-color: #ffab5c;
+  }
+}

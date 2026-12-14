@@ -1,0 +1,61 @@
+/* Account management and the profile (staff pages). */
+
+.account-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+.account-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.account-list a {
+  font-weight: 600;
+}
+
+.account-email,
+.account-role {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.account-list .deactivated a {
+  color: var(--muted);
+}
+
+.roles {
+  border: 0;
+  padding: 0;
+}
+
+.roles legend {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: normal;
+  margin-right: 1.25rem;
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+.notice {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.4rem;
+  background: var(--surface);
+}
+
+.staff-links {
+  padding-left: 1.2rem;
+}

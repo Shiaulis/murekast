@@ -1,0 +1,219 @@
+/* The public request form, in three numbered parts. Works from phone width up. */
+
+.request-form .form-errors {
+  margin: 0 0 var(--gap);
+  font-weight: 600;
+}
+
+.request-form .hint,
+.request-form .error {
+  margin: 0 0 0.35rem;
+}
+
+.request-form [aria-invalid='true']:not(fieldset) {
+  border-color: var(--danger);
+}
+
+/* The parts: a numbered heading each, a line between them. */
+
+.form-part {
+  padding-top: 1.75rem;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.form-part:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.form-part h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.1rem;
+  font-size: 1.25rem;
+}
+
+.part-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 0.95rem;
+}
+
+/* Topic and priority: cards to pick, each with an icon. The radio button
+   itself is hidden; the card's border shows what is picked and focused. */
+
+.choices {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.choices legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 0.35rem;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem;
+}
+
+.priorities .choice-grid {
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.priorities .choice {
+  align-items: start;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+  background: var(--surface);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.choices[aria-invalid='true'] .choice {
+  border-color: var(--danger);
+}
+
+.choice-name {
+  display: block;
+  font-weight: 600;
+}
+
+.choice .hint {
+  display: block;
+  margin: 0;
+  font-weight: normal;
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Priority icons: a little larger than the topic ones, in the priority's colour. */
+.icon-urgent,
+.icon-major,
+.icon-minor {
+  width: 1.9rem;
+  height: 1.9rem;
+  stroke-width: 2.4;
+}
+
+.icon-urgent {
+  color: var(--priority-urgent);
+}
+
+.icon-major {
+  color: var(--priority-major);
+}
+
+.icon-minor {
+  color: var(--priority-minor);
+}
+
+.icon-dim {
+  opacity: 0.25;
+}
+
+/* The browser's own file button, styled like an outlined button. */
+.request-form input[type='file']::file-selector-button {
+  margin-right: 0.8rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--text);
+  border-radius: 0.4rem;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.request-form input[type='file'] {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* The warning about passwords, boxed so it isn't read past. */
+.form-note {
+  margin: 0 0 0.5rem;
+  padding: 0.6rem 0.7rem;
+  border-left: 4px solid var(--danger);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.request-form .error:empty {
+  margin: 0;
+}
+
+/* Send, with what happens next beside it. */
+
+.form-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.form-send .hint {
+  margin: 0;
+}
+
+.request-form button {
+  width: 100%;
+  min-height: 3rem;
+  padding-inline: 2rem;
+}
+
+@media (min-width: 36rem) {
+  .request-form button {
+    width: auto;
+  }
+}

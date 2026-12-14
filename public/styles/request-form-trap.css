@@ -1,0 +1,5 @@
+/* The request form's hidden field: never shown to people. */
+
+.request-form-trap {
+  display: none;
+}

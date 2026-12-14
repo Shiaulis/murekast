@@ -1,0 +1,60 @@
+/* Messages: in the staff request view's conversation, and on the requester's request page. */
+
+.message-form textarea,
+.request-message-form textarea {
+  width: 100%;
+}
+
+/* In the staff view a message is solid and plain; a note (conversation.css) is dashed and tinted. Each also has its label. */
+.conversation-entry.message .conversation-kind {
+  background: #d6e6f7;
+  color: #0b3a6b;
+}
+
+.request-messages {
+  margin-bottom: 1.5rem;
+}
+
+/* The request page. */
+.request-page-messages {
+  margin: 0 0 var(--gap);
+}
+
+.request-messages-list {
+  list-style: none;
+  margin: 0 0 var(--gap);
+  padding: 0;
+}
+
+.request-message {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* The requester's own messages are set in from the left, so the two sides read apart without relying on colour. */
+.request-message.from-requester {
+  margin-left: 1.5rem;
+  background: var(--surface);
+}
+
+.request-message p {
+  margin: 0;
+}
+
+.request-message-meta {
+  margin-bottom: 0.25rem;
+}
+
+.request-message-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  .conversation-entry.message .conversation-kind {
+    background: #1f3a57;
+    color: #d6e6f7;
+  }
+}

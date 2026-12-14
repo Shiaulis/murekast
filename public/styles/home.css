@@ -1,0 +1,79 @@
+/* The home page: the title and the button, beside how a request goes. Stacks on a phone. */
+
+main:has(> .home) {
+  max-width: 70rem;
+  padding-block: 3rem;
+}
+
+.home {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem 3.5rem;
+}
+
+.home-intro {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.home-intro h1 {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.home-intro p {
+  margin: 0 0 1.25rem;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.home-intro .button {
+  padding: 0.9rem 2rem;
+  font-size: 1.1rem;
+}
+
+.home-steps {
+  flex: 1 1 20rem;
+  min-width: 0;
+  padding: 1.75rem;
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.home-steps h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.2rem;
+}
+
+.home-steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.home-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  column-gap: 0.9rem;
+}
+
+.home-steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+.home-steps li span {
+  color: var(--muted);
+}

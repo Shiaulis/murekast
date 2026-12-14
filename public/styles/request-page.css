@@ -1,0 +1,30 @@
+/* The requester's request page. Works from phone width up. */
+
+.request-status {
+  margin: 0 0 var(--gap);
+}
+
+.request-details {
+  margin: 0 0 var(--gap);
+  padding: var(--gap);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface);
+}
+
+.request-details dt {
+  font-weight: 600;
+}
+
+.request-details dd {
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.request-details dd:last-child {
+  margin-bottom: 0;
+}
+
+.request-description {
+  white-space: pre-wrap;
+}

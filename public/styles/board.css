@@ -1,0 +1,67 @@
+/* The board: one list grouped by status on a phone, four columns by status on a wide screen. */
+
+/* The board needs more room than a page of text. */
+main:has(.board) {
+  max-width: 80rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(var(--gap) * 1.5);
+}
+
+.board-group h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.board-count {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.board-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.board-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.board-card a {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+
+.board-topic,
+.board-waited,
+.board-handler {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.board-card .priority {
+  font-size: 0.9rem;
+}
+
+@media (min-width: 60rem) {
+  .board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+  }
+}

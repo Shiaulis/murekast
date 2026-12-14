@@ -1,0 +1,57 @@
+/* What is written on a request in the staff request view: notes, and later messages, told apart by kind. */
+
+.conversation {
+  list-style: none;
+  margin: 0 0 var(--gap);
+  padding: 0;
+}
+
+.conversation-entry {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.conversation-entry p {
+  margin: 0;
+}
+
+.conversation-meta {
+  margin-bottom: 0.25rem;
+}
+
+.conversation-kind {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.conversation-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A note is internal: dashed, on a tinted background, so it never passes for a message the requester sees. */
+.conversation-entry.note {
+  border-style: dashed;
+  background: #fff8e1;
+}
+
+.conversation-entry.note .conversation-kind {
+  background: #f2d98a;
+  color: #4a3a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  .conversation-entry.note {
+    background: #3a3220;
+  }
+
+  .conversation-entry.note .conversation-kind {
+    background: #6b5a1f;
+    color: #fff3c4;
+  }
+}

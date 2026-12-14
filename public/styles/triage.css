@@ -1,0 +1,60 @@
+/* The operator's triage list. A table on a wide screen, one card per request on a phone. */
+
+/* Tables need more room than a page of text: as wide as the board. */
+main:has(.triage-section) {
+  max-width: 80rem;
+}
+
+.triage-section {
+  margin: 0 0 calc(var(--gap) * 2);
+}
+
+.triage-section h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.triage-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.triage-table th,
+.triage-table td {
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  /* Long words still wrap, but a column never shrinks to break a short word in the middle. */
+  overflow-wrap: break-word;
+}
+
+.triage-table th {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  .triage-table thead {
+    display: none;
+  }
+
+  .triage-table tr {
+    display: block;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .triage-table td {
+    display: block;
+    margin: 0;
+    padding: 0.125rem 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  .triage-table td::before {
+    content: attr(data-label) ': ';
+    color: var(--muted);
+  }
+}

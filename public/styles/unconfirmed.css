@@ -1,0 +1,19 @@
+/* The Unconfirmed section and the confirm-by-hand and delete actions. */
+
+.spam-mark {
+  display: inline-block;
+  padding: 0 0.35rem;
+  border: 1px solid var(--danger);
+  border-radius: 4px;
+  color: var(--danger);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.request-action {
+  margin: 0 0 var(--gap);
+}
+
+button.danger {
+  background: var(--danger);
+}

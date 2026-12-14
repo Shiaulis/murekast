@@ -1,0 +1,21 @@
+/* The staff menu in the header. */
+
+.staff-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.staff-menu form {
+  margin: 0;
+}
+
+/* Sign out is a button, because it is a POST, but sits quietly among the links. */
+.staff-menu button {
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: inherit;
+  text-decoration: underline;
+}
