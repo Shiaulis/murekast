@@ -96,7 +96,7 @@ export async function confirmByLink(deps: AppDeps, pageSecret: string): Promise<
 
 /**
  * An operator confirmed an Unconfirmed request by hand, for example after
- * the member phoned because the email went to their spam folder. It becomes
+ * the requester phoned because the email went to their spam folder. It becomes
  * New like any other, recording when and which operator. Only an active
  * operator may, and only on an Unconfirmed request: otherwise nothing
  * changes. Returns the request as it now is when it was confirmed.

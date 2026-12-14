@@ -4,7 +4,7 @@ import { newestRequestPath, sendAssignedRequest } from './support/assign.js';
 import { sendConfirmedRequest } from './support/requests.js';
 import { signedInHandler, signedInOperator } from './support/staff.js';
 
-const reminder = 'kontrolli liikmega üle teise usaldusväärse kanali kaudu, näiteks helistades';
+const reminder = 'kontrolli pöördujaga üle teise usaldusväärse kanali kaudu, näiteks helistades';
 
 test('a request with the topic Email & accounts shows staff the reminder to check through a second trusted channel', async () => {
   const app = startApp();
@@ -47,6 +47,6 @@ test('the reminder is in the reader’s language', async () => {
   await sendConfirmedRequest(app, { topic: 'email-accounts' });
 
   expect(await (await operator.get(newestRequestPath(app))).text()).toContain(
-    'Before any password reset, account change or access grant, check with the member through a second trusted channel, such as a phone call.',
+    'Before any password reset, account change or access grant, check with the requester through a second trusted channel, such as a phone call.',
   );
 });

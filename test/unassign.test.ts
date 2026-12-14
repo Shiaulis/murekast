@@ -482,7 +482,7 @@ test('deactivating a handler unassigns each of their requests that is not Done t
   const inProgress = await sendAssignedRequest(app, operator, 'Hele Handler', { name: 'Töös Tõnu' });
   const waiting = await sendAssignedRequest(app, operator, 'Hele Handler', { name: 'Ootel Oskar' });
   const done = await sendAssignedRequest(app, operator, 'Hele Handler', { name: 'Tehtud Tea' });
-  await handler.post(`${inProgress}/status`, { status: 'in_progress', note: 'Helistasin liikmele.' });
+  await handler.post(`${inProgress}/status`, { status: 'in_progress', note: 'Helistasin pöördujale.' });
   await handler.post(`${waiting}/status`, { status: 'waiting', note: '' });
   await handler.post(`${done}/status`, { status: 'done', note: 'Parandatud.' });
   const emails = app.outbox.emails.length;
@@ -503,7 +503,7 @@ test('deactivating a handler unassigns each of their requests that is not Done t
   expect(plain(doneView)).toContain('Märkus (sisemine) Hele Handler 14. detsember 2026 kell 10:00 Parandatud.');
   expect(await boardCards(operator, 'done')).toEqual(['Tehtud Tea Oluline Veebileht Oodanud 0 päeva Käsitleja: Hele Handler']);
   expect((await board(operator)).flatMap((group) => group.cards)).toHaveLength(1);
-  expect(plain(await (await operator.get(inProgress)).text())).toContain('Märkus (sisemine) Hele Handler 14. detsember 2026 kell 10:00 Helistasin liikmele.');
+  expect(plain(await (await operator.get(inProgress)).text())).toContain('Märkus (sisemine) Hele Handler 14. detsember 2026 kell 10:00 Helistasin pöördujale.');
   expect(app.outbox.emails).toHaveLength(emails);
 });
 

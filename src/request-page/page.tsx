@@ -54,7 +54,7 @@ export function RequestPage(props: {
   );
 }
 
-/** The calendar day of a moment in Estonia, where the pilot's members are. */
+/** The calendar day of a moment in Estonia: every time the app shows is Tallinn's. */
 function dayInTallinn(moment: Date): { day: number; month: number; year: number } {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Tallinn',

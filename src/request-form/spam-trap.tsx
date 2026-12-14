@@ -4,7 +4,7 @@ import { defineText } from '../i18n.js';
 /**
  * The name of the hidden field. Chosen so that no browser or password
  * manager fills it in on its own (no name, email, address, phone, company,
- * url or website), which would mark a real member's request as spam.
+ * url or website), which would mark a real requester's request as spam.
  */
 export const trapField = 'reference';
 

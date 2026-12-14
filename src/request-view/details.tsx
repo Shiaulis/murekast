@@ -38,7 +38,7 @@ export function RequestDetails({ deps, request, lang }: RequestViewProps) {
   );
 }
 
-/** A moment as it reads in Estonia, where the pilot's members are. */
+/** A moment as it reads in Estonia: every time the app shows is Tallinn's. */
 export function inTallinn(moment: Date): Moment {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Tallinn',
