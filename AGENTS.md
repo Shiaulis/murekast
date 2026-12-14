@@ -7,7 +7,7 @@ Murekast, a small helpdesk web app. Part of the telbin.dev family. Shared rules 
 Built in December 2026 for a pilot that ended before anyone used it. The deployment at `murekast.telbin.dev` is a demo for people the owner invites (README, "The demo"). Check with the owner what the app is for before starting a feature. Read [GLOSSARY.md](GLOSSARY.md) before proposing anything, and use its terms. Decisions are in [docs/adr/](docs/adr/).
 
 - Hosting: Railway, EU region. Built for Railway only; if it ever moves, the fallback is zone.ee, planned then.
-- Backups: a `backup` cron service from `backup/` (pg_dump 18 and BorgBackup to BorgBase, EU), set up by hand in Railway; [docs/backup.md](docs/backup.md). Not part of the app. Its schedule is off while the deployment is a demo.
+- Backups: a `backup` cron service from `backup/` (pg_dump 18 and BorgBackup to BorgBase, EU), set up by hand in Railway; [docs/backup.md](docs/backup.md). Not part of the app. The demo has no backups: its `backup` service and BorgBase repository were deleted on 14 December 2026.
 - Replying by email is built and was tried on the live site; it is off in the demo. README's "Replying by email" has the steps to turn it on.
 - Stack ([ADR 0002](docs/adr/0002-stack-for-the-pilot.md)): TypeScript on Node 24, Hono with server-rendered JSX, Railway Postgres through Kysely and `pg`, Zod, Vitest. Images in Postgres, no volume. Email (Lettermint HTTP API), translations, sign-in and sessions are written by hand. Any other dependency needs the owner's approval.
 - Tests drive the app through `app.request()` with a real Postgres; only the email sender and the clock are faked. No browser.

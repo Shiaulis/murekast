@@ -228,10 +228,10 @@ Since 14 December 2026 the deployment at `murekast.telbin.dev` is a demo, not an
 - **Who gets in.** Anyone can send a request through the form. The staff side is for people the owner invites: an operator creates their account at `/staff/accounts`, and they sign in with a link sent to their email.
 - **Email.** Lettermint is on the Free plan, 300 emails a month, so `CONFIRMATION_EMAILS_PER_DAY` is `5`.
 - **Replying by email is off:** `REPLY_EMAIL_DOMAIN` and `LETTERMINT_WEBHOOK_SECRET` are unset. To turn it on, follow [Replying by email](#replying-by-email) from step 1.
-- **The nightly backup is off:** the `backup` service has no cron schedule. Demo data is not worth backing up. To turn it on, set the schedule back to `30 23 * * *` on that service ([docs/backup.md](docs/backup.md)).
+- **There are no backups.** Demo data is not worth backing up, so the `backup` service and its BorgBase repository were deleted on 14 December 2026. To have backups again, follow "Setting it up" in [docs/backup.md](docs/backup.md) from step 1.
 - **To switch the site off,** remove the active deployment of the `murekast` service in Railway. The service, its variables, the domain and the database stay, and a redeploy brings it back.
 
-For an organisation that will use it, turn the backup on first and take the cap off.
+For an organisation that will use it, set up the backup first and take the cap off.
 
 ### Variables on Railway
 
@@ -273,4 +273,4 @@ To turn it off again, remove both variables: emails go back to the operator's Re
 
 ### Backups
 
-Railway's Hobby plan has no Postgres backups, so a second service, `backup`, built from [backup/](backup/), dumps the database once a night and stores it encrypted in BorgBase (EU) with BorgBackup. It is not part of the app and is not in `.railway/railway.ts` yet. Setup, its variables and the restore runbook: [docs/backup.md](docs/backup.md).
+Railway's Hobby plan has no Postgres backups, so a deployment in use gets a second service, `backup`, built from [backup/](backup/), which dumps the database once a night and stores it encrypted in BorgBase (EU) with BorgBackup. The service is not part of the app and is not in `.railway/railway.ts` yet. The demo has none (see [The demo](#the-demo)). Setup, its variables and the restore runbook: [docs/backup.md](docs/backup.md).

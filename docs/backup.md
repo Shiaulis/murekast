@@ -2,6 +2,8 @@
 
 Railway's Hobby plan has no backup schedules for Postgres; they come with the Pro plan. So the database is backed up once a day with **BorgBackup** to a **BorgBase** repository in the EU.
 
+**Not set up on the demo.** It ran on the first deployment until 13 December 2026; the `backup` service and its BorgBase repository were deleted on 14 December 2026, when the deployment became a demo. This page describes the setup for a deployment in use, and everything under "Setting it up" has to be done again from step 1.
+
 
 - **What is backed up:** the whole Murekast database, images included (they are stored in it, [ADR 0002](adr/0002-stack-for-the-pilot.md)). Nothing else holds data: the app service has no volume.
 - **How:** a second Railway service, `backup`, in the `murekast` project, built from [backup/](../backup/) (a Dockerfile with `pg_dump` 18 and `borg`, and [backup/backup.sh](../backup/backup.sh)). Railway starts it on a cron schedule; it runs once and exits.
